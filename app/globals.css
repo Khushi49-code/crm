@@ -2,11 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-<<<<<<< HEAD
 html,
 body {
-=======
-html, body {
->>>>>>> 5be37429ec3d530a321a2c8db27bced696c62c95
   height: 100%;
 }

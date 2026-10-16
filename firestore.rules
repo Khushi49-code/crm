@@ -1,9 +1,61 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+<<<<<<< HEAD
     // Only authenticated (logged-in) users can read/write
     match /dcodesCrm/{docId} {
       allow read, write: if request.auth != null;
+=======
+
+    function signedIn() { return request.auth != null; }
+    function myDoc() { return /databases/$(database)/documents/employees/$(request.auth.uid); }
+    function hasProfile() { return signedIn() && exists(myDoc()); }
+    function me() { return get(myDoc()).data; }
+    function isActive() { return hasProfile() && me().status == 'Active'; }
+    function hasRole(roles) { return isActive() && me().role in roles; }
+
+    // Employees (profiles + roles). Login accounts live in Firebase Auth.
+    match /employees/{id} {
+      allow get: if signedIn() && (request.auth.uid == id || isActive());
+      allow list: if isActive();
+      allow create: if hasRole(['SUPER ADMIN', 'ADMIN'])
+                    && (request.resource.data.role != 'SUPER ADMIN' || me().role == 'SUPER ADMIN');
+      allow update: if hasRole(['SUPER ADMIN', 'ADMIN'])
+                    && (resource.data.role != 'SUPER ADMIN' || me().role == 'SUPER ADMIN')
+                    && (request.resource.data.role != 'SUPER ADMIN' || me().role == 'SUPER ADMIN');
+      allow delete: if hasRole(['SUPER ADMIN', 'ADMIN'])
+                    && (resource.data.role != 'SUPER ADMIN' || me().role == 'SUPER ADMIN');
+    }
+
+    match /leads/{id} {
+      allow read: if isActive();
+      allow create, update: if hasRole(['SUPER ADMIN', 'ADMIN', 'SALES MANAGER', 'SALES EXECUTIVE']);
+      allow delete: if hasRole(['SUPER ADMIN', 'ADMIN', 'SALES MANAGER']);
+    }
+
+    match /activities/{id} {
+      allow read: if isActive();
+      allow create, update: if hasRole(['SUPER ADMIN', 'ADMIN', 'SALES MANAGER', 'SALES EXECUTIVE']);
+      allow delete: if hasRole(['SUPER ADMIN', 'ADMIN', 'SALES MANAGER']);
+    }
+
+    match /demos/{id} {
+      allow read: if isActive();
+      allow create, update: if hasRole(['SUPER ADMIN', 'ADMIN', 'SALES MANAGER', 'SALES EXECUTIVE']);
+      allow delete: if hasRole(['SUPER ADMIN', 'ADMIN', 'SALES MANAGER']);
+    }
+
+    // Audit trail: append-only
+    match /auditLogs/{id} {
+      allow read: if isActive();
+      allow create: if isActive() && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // Lead number counter
+    match /meta/{doc} {
+      allow read, write: if hasRole(['SUPER ADMIN', 'ADMIN', 'SALES MANAGER', 'SALES EXECUTIVE']);
+>>>>>>> 5be37429ec3d530a321a2c8db27bced696c62c95
     }
   }
 }

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # dependencies
 /node_modules
 
@@ -20,3 +21,10 @@ npm-debug.log*
 # typescript
 next-env.d.ts
 *.tsbuildinfo
+=======
+node_modules
+.next
+.env
+.env.local
+out
+>>>>>>> 5be37429ec3d530a321a2c8db27bced696c62c95

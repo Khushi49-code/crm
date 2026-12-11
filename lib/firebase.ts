@@ -25,12 +25,13 @@ const isValid = (c: any): c is FirebaseWebConfig =>
 // Optional: config can come from .env.local (NEXT_PUBLIC_* vars must be
 // referenced literally so Next.js can inline them at build time).
 const envConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID
+apiKey: "AIzaSyCwMGzmH2UV6cVqQt9kqTifGymy-czligk",
+  authDomain: "crm-4f443.firebaseapp.com",
+  projectId: "crm-4f443",
+  storageBucket: "crm-4f443.firebasestorage.app",
+  messagingSenderId: "636723131217",
+  appId: "1:636723131217:web:9490e0b33640822dafd970",
+  measurementId: "G-KN9L0L6L81"
 };
 
 export const hasEnvConfig = (): boolean => isValid(envConfig);
